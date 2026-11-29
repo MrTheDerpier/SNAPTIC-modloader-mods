@@ -62,5 +62,6 @@ in `index.json`, commit, push.
 
 ## Included mod
 
-- `snaptic_modloader_hello` — sanity check: prints a line to the game console
-  when GDPatch loads it. Use it to verify the whole pipeline.
+- `anon_color` — spawns a startup window (the game's own WindowControl and
+  click_button scenes) for picking Anon's color; tints the matcap via its
+  `albedo` shader uniform, persists through GDPatch config.

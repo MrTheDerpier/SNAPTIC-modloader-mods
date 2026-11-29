@@ -1,0 +1,17 @@
+id = "anon_color"
+
+[meta]
+name = "Anon Color"
+version = "1.0.0"
+authors = ["cohen"]
+description = "Adds a startup window to pick Anon's color — the game's own window and button chrome, tinted through the matcap albedo."
+website = "https://github.com/MrTheDerpier/SNAPTIC-modloader-mods"
+
+[config.colors]
+meta.description = "Color options"
+
+[config.colors.anon_color]
+name = "Anon color"
+description = "Anon's tint as an HTML color, e.g. #45a0ff."
+default = "#ffffff"
+type = "string"

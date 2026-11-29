@@ -1,7 +1,0 @@
-id = "snaptic_modloader_hello"
-
-[meta]
-name = "Modloader Hello"
-version = "1.0.0"
-authors = ["cohen"]
-description = "Sanity-check mod: prints a hello line to the game console when GDPatch loads it."

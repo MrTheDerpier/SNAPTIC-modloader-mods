@@ -13,22 +13,22 @@
   },
   "mods": [
     {
-      "id": "snaptic_modloader_hello",
-      "name": "Modloader Hello",
+      "id": "anon_color",
+      "name": "Anon Color",
       "version": "1.0.0",
       "authors": [
         "cohen"
       ],
-      "description": "Sanity-check mod: prints a hello line to the game console when GDPatch loads it.",
+      "description": "Adds a startup window to pick Anon's color \u2014 the game's own window and button chrome, tinted through the matcap albedo.",
       "tags": [
-        "dev"
+        "cosmetic"
       ],
       "game": "snaptic-demo",
       "builds": [
         "26094718"
       ],
-      "file": "mods/snaptic_modloader_hello/snaptic_modloader_hello-1.0.0.zip",
-      "sha256": "859b88c926a6cf874e788f8e81d9a5f9347f5c73a4220a3beb5dfb83f2e61a93",
+      "file": "mods/anon_color/anon_color-1.0.0.zip",
+      "sha256": "3d551ec01dcad06f98375c53c697d57f61c840f38166dc9a0b1ee3d808b748ae",
       "dependencies": [],
       "released": "2026-11-29",
       "screenshots": []
