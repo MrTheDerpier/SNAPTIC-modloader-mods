@@ -3,13 +3,19 @@ extends Node
 ## Uses the game's own WindowControl + click_button scenes, and tints Anon's
 ## matcap material via its existing `albedo` shader uniform. The choice is
 ## saved through GDPatch's config API.
+##
+## Everything prints with an [anon_color] prefix so the launcher's console
+## stream shows exactly where we are (and where we failed).
 
 const MOD_ID := "anon_color"
 const WINDOW_SCENE := "res://features/windows/_shared/window_control.tscn"
 const CLICK_BUTTON := "res://levels/menu_screen_background/prefabs/click_button/click_button.tscn"
 const CONTENT_PATH := "ShakeContainer/Panel/MarginContainer"
+const WINDOW_ICON := "res://features/windows/window_icons/note.png"
 ## the game's content-panel ColorRect from are_you_sure_window.tscn
 const CONTENT_COLOR := Color(0.22901133, 0.22791705, 0.36398047, 1)
+## how long to wait for the desktop shell before giving up on the window
+const SHELL_WAIT_FRAMES := 1800
 
 const COLORS := {
 	"Vanilla": Color(1.0, 1.0, 1.0),
@@ -27,7 +33,9 @@ const COLORS := {
 var current: Color = Color.WHITE
 
 func _ready() -> void:
+	print("[anon_color] loaded, waiting for the desktop shell…")
 	current = _load_saved()
+	print("[anon_color] saved tint: #%s" % current.to_html(false))
 	_apply_to_group()
 	get_tree().node_added.connect(_on_node_added)
 	_spawn_window()
@@ -64,17 +72,22 @@ func _swatch_icon(color: Color) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 func _spawn_window() -> void:
-	# wait for the game's desktop shell (it may not exist yet at mod load)
-	for i in 60:
-		if WindowsScreen.instance:
-			break
+	# be patient: the shell may appear late (splash screens, level loads)
+	var waited := 0
+	while not WindowsScreen.instance and waited < SHELL_WAIT_FRAMES:
 		await get_tree().process_frame
+		waited += 1
 	if not WindowsScreen.instance:
-		push_warning("[anon_color] WindowsScreen never appeared — tint applies without the picker")
+		push_warning("[anon_color] desktop shell never appeared — tint still applies, no picker")
+		print("[anon_color] WARNING: no WindowsScreen; tint-only mode")
 		return
+	print("[anon_color] shell found after %d frames — building the picker" % waited)
 
 	var win: WindowControl = load(WINDOW_SCENE).instantiate()
 	win.title_text = "anon color"
+	var icon_tex := load(WINDOW_ICON)
+	if icon_tex is Texture2D:
+		win.icon = icon_tex
 
 	var content: Node = win.get_node(CONTENT_PATH)
 	var panel := ColorRect.new()
@@ -110,6 +123,7 @@ func _spawn_window() -> void:
 		grid.add_child(btn)
 
 	WindowsScreen.instance.add_child(win)
+	print("[anon_color] picker window opened")
 
 func _on_pick(color: Color, btn: Button) -> void:
 	current = color

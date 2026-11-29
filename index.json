@@ -15,7 +15,7 @@
     {
       "id": "anon_color",
       "name": "Anon Color",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "authors": [
         "cohen"
       ],
@@ -27,8 +27,8 @@
       "builds": [
         "26094718"
       ],
-      "file": "mods/anon_color/anon_color-1.0.0.zip",
-      "sha256": "3d551ec01dcad06f98375c53c697d57f61c840f38166dc9a0b1ee3d808b748ae",
+      "file": "mods/anon_color/anon_color-1.0.1.zip",
+      "sha256": "1d70a1c566b0eb7211a2024d2aab08a24c17da24ed6cd691589cdf5e6974c31f",
       "dependencies": [],
       "released": "2026-11-29",
       "screenshots": []
